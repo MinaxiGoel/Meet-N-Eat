@@ -7,7 +7,7 @@ import { getMemberRow } from "@/lib/members";
 export const metadata = { title: "Your choice — Meet-N-Eat", robots: { index: false } };
 
 const COPY = {
-  break: { title: "Take a break this month? ☕", text: "We’ll skip your match this month and check in again next month.", button: "Yes, take a break" },
+  break: { title: "Take a break this month?", text: "We’ll skip your pairing this month and check in again next month.", button: "Yes, take a break" },
   pause: { title: "Pause until you’re back? ⏸️", text: "No matches until you switch back on. We’ll still send a monthly check-in so you can jump back in.", button: "Yes, pause" },
   leave: { title: "Opt out of Meet-N-Eat? 👋", text: "No more matches or emails. Your past connects stay saved in case you come back.", button: "Yes, opt me out" },
   back: { title: "Jump back in? 🎉", text: "We’ll include you in the next pairing round.", button: "Yes, count me in" },

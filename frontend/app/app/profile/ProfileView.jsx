@@ -92,7 +92,7 @@ export default function ProfileView({ me }) {
           <dl className="details">
             {rows.map(([label, value]) => (<div key={label}><dt>{label}</dt><dd>{value}</dd></div>))}
           </dl>
-          <p className="small-print">Your match sees your photo, name, role, company, fun things and LinkedIn link. Never your email or gender.</p>
+          <p className="small-print">The person you’re paired with sees your photo, name, role, company, fun things and LinkedIn link. Never your email.</p>
           <button className="button primary wide" onClick={() => { setEditing(true); setState({ busy: false, message: "", error: "" }); }}>Edit</button>
         </>
       ) : (

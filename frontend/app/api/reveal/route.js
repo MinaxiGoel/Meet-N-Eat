@@ -11,9 +11,9 @@ export async function POST(request) {
   const member = await getMemberRow(memberId);
   if (!member) return NextResponse.json({ error: "Please log in." }, { status: 401 });
   const match = await getCurrentMatch(member.id, currentPeriod());
-  if (!match) return NextResponse.json({ error: "There's no match to reveal right now." }, { status: 404 });
+  if (!match) return NextResponse.json({ error: "There's no connect to reveal right now." }, { status: 404 });
   if (!isRevealOpen(match, member.timezone)) {
-    return NextResponse.json({ error: "Your match unlocks on the 8th. Stay tuned!" }, { status: 403 });
+    return NextResponse.json({ error: "Your connect unlocks on the 8th. Stay tuned!" }, { status: 403 });
   }
   if (!match.revealedAt) {
     await query(

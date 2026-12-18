@@ -21,7 +21,7 @@ export default function TopBar({ me, referralLink }) {
   }, [open]);
 
   async function refer() {
-    const text = "I’m meeting one new person every month on Meet-N-Eat. Come join me ☕";
+    const text = "I’m meeting one new person every month on Meet-N-Eat. Come join me 👋";
     try {
       if (navigator.share) { await navigator.share({ title: "Meet-N-Eat", text, url: referralLink }); return; }
       await navigator.clipboard.writeText(`${text} ${referralLink}`);

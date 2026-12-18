@@ -27,14 +27,13 @@ export function MatchCard({ partner }) {
   return (
     <article className="match-card">
       <Avatar person={partner} size={84} className="match-photo" />
-      <p className="eyebrow">Your new connection</p>
-      <h3>{partner.firstName} {partner.lastName}</h3>
+            <h3>{partner.firstName} {partner.lastName}</h3>
       <p className="match-role">{partner.jobTitle} at {partner.company}</p>
       <blockquote>“{partner.funFacts}”</blockquote>
       <a className="button linkedin wide" href={partner.linkedinUrl} target="_blank" rel="noopener noreferrer">
         Open LinkedIn profile ↗
       </a>
-      <p className="take-lead">Send them a DM to set a time. They’re expecting you, so <strong>take the lead!</strong> 😉</p>
+      <p className="take-lead">Message them on LinkedIn to pick a time. They’re expecting it, so <strong>take the lead!</strong> Something like: “Hi {partner.firstName}, we got paired on Meet-N-Eat. When suits you this week or next?” Busy this month? It’s fine to say so politely.</p>
       <div className="starters">
         <span>Not sure what to talk about?</span>
         <ul>
@@ -44,7 +43,7 @@ export function MatchCard({ partner }) {
           <li>Something you’re quietly proud of</li>
         </ul>
       </div>
-      <p className="coffee">Grab your coffee and snack, and enjoy getting to know each other ☕</p>
+      <p className="coffee">Grab a snack, say hi, and see where the conversation goes 🥪</p>
     </article>
   );
 }
@@ -81,11 +80,11 @@ function RevealPanel({ view, onChanged }) {
         <div className={`flip${flipped ? " flipped" : ""}`}>
           <div className="flip-inner">
             <div className="flip-front" aria-hidden={flipped}>
-              <h2>Your {month} match is ready 🎉</h2>
+              <h2>Your {month} connect is ready 🎉</h2>
               <p className="muted">It’s behind the plate. Go on, take a peek.</p>
               <Plate className="reveal-plate" />
               <button className="button primary" onClick={doReveal} disabled={busy || flipped}>
-                {busy ? "Turning the plate…" : "Reveal your match"}
+                {busy ? "Turning the plate…" : "Reveal your connect"}
               </button>
             </div>
             <div className="flip-back" aria-hidden={!flipped}>
@@ -96,13 +95,13 @@ function RevealPanel({ view, onChanged }) {
       );
       break;
     case "round2Pending":
-      body = <Message title="Your match is on its way 🍳" text="It’ll be ready to reveal on the 11th. Thanks for your patience!" plate />;
+      body = <Message title="Your connect is on its way 🍳" text="It’ll be ready to reveal on the 11th. Thanks for your patience!" plate />;
       break;
     case "noMatch":
-      body = <Message title="No match this month, we’re sorry!" text={`We couldn’t find a new person for you this time. You’re first in line in ${nextMonth} 💛`} />;
+      body = <Message title="No connect this month, we’re sorry!" text={`We couldn’t find a new person for you this time. You’re first in line in ${nextMonth} 💛`} />;
       break;
     case "break":
-      body = <Message title="Enjoy your break ☕" text="You’ll get our check-in again next month. Changed your mind? Switch back in Settings." />;
+      body = <Message title="Enjoy your break" text="You’ll get our check-in again next month. Changed your mind? Switch back in Settings." />;
       break;
     case "paused":
       body = (
@@ -119,19 +118,19 @@ function RevealPanel({ view, onChanged }) {
       );
       break;
     case "newMember":
-      body = <Message title="You’re in! 🎉" text={`Your first match arrives in ${nextMonth}. We’ll check in with you by email from the 3rd.`} plate />;
+      body = <Message title="You’re in! 🎉" text={`Your first connect arrives in ${nextMonth}. We’ll check in with you by email from the 3rd.`} plate />;
       break;
     default:
-      body = <Message title="Check back on the 8th 🍽️" text={`Your match’s details unlock on the 8th of ${month}. Stay tuned!`} plate />;
+      body = <Message title="Check back on the 8th 🍽️" text={`Your connect’s details unlock on the 8th of ${month}. Stay tuned!`} plate />;
   }
 
   return (
     <>
-      <div className="panel-head"><p className="eyebrow">{month}</p><h2 className="panel-title">Reveal Match</h2></div>
+      <div className="panel-head"><h2 className="panel-title">Reveal Connect</h2></div>
       {body}
       {error && <p className="alert" role="alert">{error}</p>}
       <p className="english-note">
-        Members join from all over the world, so chat in English. Your match may not speak your language,
+        Members join from all over the world, so chat in English. Your connect may not speak your language,
         and English helps you connect with more people.
       </p>
     </>
@@ -168,7 +167,7 @@ function ConnectsPanel({ history }) {
 
   return (
     <>
-      <div className="panel-head"><p className="eyebrow">The people you’ve met</p><h2 className="panel-title">Past Connects</h2></div>
+      <div className="panel-head"><h2 className="panel-title">Past Connects</h2></div>
       {history.length ? (
         <ul className="connects">
           {history.map((item) => (
@@ -184,7 +183,7 @@ function ConnectsPanel({ history }) {
           ))}
         </ul>
       ) : (
-        <div className="empty"><span>✳</span><p>Your past connects will show up here after your first match.</p></div>
+        <div className="empty"><span>✳</span><p>Your past connects will show up here after your first connect.</p></div>
       )}
 
       {!open ? (
@@ -244,10 +243,10 @@ function ConnectsPanel({ history }) {
 
 // ------------------------------------------------------------------ Settings
 const OPTIONS = [
-  { value: "stay", title: "Stay in", text: "Keep matching me every month." },
+  { value: "stay", title: "Stay in", text: "Keep pairing me every month." },
   { value: "break", title: "Take a break this month", text: "Skip this month. I’ll be back next month." },
-  { value: "pause", title: "Pause until I’m back", text: "No matches until I switch back on. I’ll still get the monthly check-in." },
-  { value: "leave", title: "Opt out", text: "Leave Meet-N-Eat. No more matches or emails." },
+  { value: "pause", title: "Pause until I’m back", text: "No pairings until I switch back on. I’ll still get the monthly check-in." },
+  { value: "leave", title: "Opt out", text: "Leave Meet-N-Eat. No more pairings or emails." },
 ];
 
 function SettingsPanel({ view, onChanged }) {
@@ -286,7 +285,7 @@ function SettingsPanel({ view, onChanged }) {
 
   return (
     <>
-      <div className="panel-head"><p className="eyebrow">Settings</p><h2 className="panel-title">We respect your availability.</h2></div>
+      <div className="panel-head"><h2 className="panel-title">We respect your availability.</h2></div>
       <p className="status-line">{status}</p>
       <form className="options" onSubmit={save}>
         {OPTIONS.map((option) => (
@@ -297,7 +296,7 @@ function SettingsPanel({ view, onChanged }) {
           </label>
         ))}
         <p className="timing">Changes made before pairing on the 7th count for that month. Right now, changes apply from <strong>{p.changesApplyFrom}</strong>.</p>
-        {confirmLeave && <p className="alert">Are you sure? We won’t send you any more matches or emails. Your past connects stay saved in case you come back. Tap again to confirm.</p>}
+        {confirmLeave && <p className="alert">Are you sure? We won’t send you any more pairings or emails. Your past connects stay saved in case you come back. Tap again to confirm.</p>}
         {state.message && <p className="success" role="status">{state.message}</p>}
         {state.error && <p className="alert" role="alert">{state.error}</p>}
         <button className="button primary wide" disabled={state.busy || (choice === current && !confirmLeave)}>
@@ -323,7 +322,7 @@ function SettingsPanel({ view, onChanged }) {
 // ------------------------------------------------------------------ the app shell
 const TABS = [
   { id: "connects", label: "Past Connects" },
-  { id: "reveal", label: "Reveal Match" },
+  { id: "reveal", label: "Reveal Connect" },
   { id: "settings", label: "Settings" },
 ];
 
@@ -354,7 +353,7 @@ export default function MemberApp({ view, initialTab, welcome, notice, referralL
         <section className={`panel panel-connects${tab === "connects" ? " active" : ""}`} aria-label="Past Connects">
           <ConnectsPanel history={view.history} />
         </section>
-        <section className={`panel panel-reveal${tab === "reveal" ? " active" : ""}`} aria-label="Reveal Match">
+        <section className={`panel panel-reveal${tab === "reveal" ? " active" : ""}`} aria-label="Reveal Connect">
           <RevealPanel key={view.reveal.state} view={view} onChanged={refresh} />
         </section>
         <section className={`panel panel-settings${tab === "settings" ? " active" : ""}`} aria-label="Settings">

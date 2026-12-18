@@ -29,7 +29,7 @@ export default async function RegisterPage({ searchParams }) {
     <AuthShell error={error}>
       <Plate className="auth-plate" />
       <h1>Join <i>Meet-N-Eat</i></h1>
-      <p className="muted">Meet one new person a month over a 30-minute coffee call.</p>
+      <p className="muted">Meet one new professional a month on a relaxed 30-minute video call.</p>
       <LinkedInButton intent="register" />
       <p className="small-print">
         You’ll sign in on LinkedIn with your usual LinkedIn email and password. We never see your password,

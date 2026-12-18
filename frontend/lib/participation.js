@@ -62,12 +62,12 @@ export async function setChoice(memberId, action, source, now = new Date()) {
     if (action === "stay" || action === "back") {
       await client.query("UPDATE members SET status = 'active', updated_at = now() WHERE id = $1", [memberId]);
       await upsertChoice(client, memberId, target, "in", source);
-      return { status: "active", appliesFrom, message: `You're in for ${appliesFrom}. Your match is on its way! 🍳` };
+      return { status: "active", appliesFrom, message: `You're in for ${appliesFrom}. Your connect is on its way! 🍳` };
     }
     if (action === "break") {
       await client.query("UPDATE members SET status = 'active', updated_at = now() WHERE id = $1", [memberId]);
       await upsertChoice(client, memberId, target, "break", source);
-      return { status: "active", appliesFrom, message: `Done! You're taking a break in ${appliesFrom}. Enjoy ☕` };
+      return { status: "active", appliesFrom, message: `Done! You're taking a break in ${appliesFrom}. Enjoy!` };
     }
     if (action === "pause") {
       await client.query("UPDATE members SET status = 'paused', updated_at = now() WHERE id = $1", [memberId]);

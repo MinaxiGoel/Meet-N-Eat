@@ -66,7 +66,7 @@ export default function SignupForm({ initial }) {
       {errors.ageConfirmed && <small className="error">{errors.ageConfirmed}</small>}
       <label className={`check${errors.termsAccepted ? " has-error" : ""}`}>
         <input type="checkbox" checked={values.termsAccepted} onChange={(e) => change("termsAccepted", e.target.checked)} />
-        <span>I agree to the <a href="/terms" target="_blank">Terms</a> and <a href="/privacy" target="_blank">Privacy Policy</a>, and to my profile being shared with my monthly match.</span>
+        <span>I agree to the <a href="/terms" target="_blank">Terms</a> and <a href="/privacy" target="_blank">Privacy Policy</a>, and to my profile being shared with the person I’m paired with each month. I’m here for friendly, professional conversations.</span>
       </label>
       {errors.termsAccepted && <small className="error">{errors.termsAccepted}</small>}
 
